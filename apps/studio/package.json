@@ -148,7 +148,7 @@
     "color-hash": "^2.0.2",
     "date-fns": "^4.1.0",
     "dotenv": "^16.6.1",
-    "electron": "^39.2.6",
+    "electron": "^39.8.10",
     "electron-builder": "26.3.4",
     "electron-vite": "^5.0.0",
     "jotai": "^2.14.0",
