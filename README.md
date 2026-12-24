@@ -1,5 +1,25 @@
-> [!NOTE]
-> The Quests team now builds [Instrument](https://instrument.work/?utm_source=github-readme&utm_content=quests), a separate app. Quests projects and features don't carry over to Instrument. Quests downloads, releases, and source remain available.
+<p align="center">
+  <a href="https://instrument.work/?utm_source=github-readme&utm_content=quests">
+    <picture>
+      <source media="(max-width: 500px)" srcset=".github/assets/instrument-banner-phone.webp">
+      <img src=".github/assets/instrument-banner.webp" width="838" alt="Instrument, the best AI workspace for everyday work. A chat asks “I paid this on Nov 3. Get the late fee taken off.” beside a Verizon bill, and Instrument gets the $10 fee removed.">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  Instrument puts your ChatGPT, Claude or Grok subscription to use in hundreds of apps, and stores every chat and memory as plain text files on your computer.
+</p>
+
+<p align="center">
+  <a href="https://instrument.work/download?utm_source=github-readme&utm_content=quests-download"><img src=".github/assets/get-instrument.png" width="248" alt="Get Instrument"></a>
+  <br>
+  For Mac, Windows and Linux
+</p>
+
+<p align="center">
+  Quests still works and stays open source, but we no longer update it. The Quests team now makes Instrument, a separate app, so Quests projects don't move over to it.
+</p>
 
 <h1 align="center">Quests</h1>
 
@@ -8,12 +28,8 @@
 </p>
 
 <p align="center">
-  <a href="https://quests.dev?ref=github-readme-quests"><img src="https://img.shields.io/badge/Download%20Quests-0e4bbd?logo=data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyIDV2MTRtNy03LTcgNy03LTciIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPg==&logoColor=white" alt="Download Quests"></a>
-  <a href="https://quests.dev/discord"><img src="https://img.shields.io/badge/Join%20our%20Discord-5865f2?logo=discord&logoColor=white" alt="Join our Discord"></a>
-  <a href="https://x.com/quests_dev"><img src="https://img.shields.io/badge/@quests__dev-000000?logo=x&logoColor=white" alt="Follow us on X"></a>
+  <a href="https://quests.dev?ref=github-readme-quests">Download Quests</a>
 </p>
-
-![Quests Mac App](.github/assets/mac-app-1.png)
 
 ## Features
 
