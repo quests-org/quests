@@ -42,9 +42,9 @@ jobs:
           - os: ubuntu-latest
             arch: arm64
             runner: ubuntu-24.04-arm
-          - os: windows-latest
-            arch: x64
-            runner: windows-latest
+          # No Windows: installed copies accept only the publisher name on the
+          # certificate that expired in September 2026, and would download and
+          # refuse an update signed with the renewed one every hour.
           - os: macos-latest
             arch: x64
             runner: macos-15-intel
@@ -57,13 +57,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
-          # A fine-grained GitHub personal access token is required to checkout submodules
-          # https://github.com/actions/checkout/issues/287
-          # Permissions required:
-          # - Repository access to quests-org/quests & quests-org/registry
-          # - Read access to "Contents" and "Metadata"
-          # - Read/Write access to actions and workflows
-          token: ${{ secrets.CHECKOUT_ACCESS_TOKEN }}
       - uses: ./.github/actions/setup-ripgrep-cache
       - uses: ./.github/actions/prepare
         with:
