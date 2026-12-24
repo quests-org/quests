@@ -74,9 +74,9 @@ function RouteComponent() {
 
           <div className="flex w-full flex-col gap-2">
             <FeatureCard
-              description="Access the best AI models for free."
+              description="Use your own API key from OpenAI, Anthropic, Google, OpenRouter, and more."
               number="1"
-              title="Get started for free"
+              title="Bring your own key"
             />
             <FeatureCard
               description="Private and secure, all apps and chats are stored on your local computer."

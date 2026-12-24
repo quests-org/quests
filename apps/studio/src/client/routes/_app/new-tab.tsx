@@ -4,6 +4,7 @@ import { AppIcon } from "@/client/components/app-icon";
 import { AppStatusIcon } from "@/client/components/app-status-icon";
 import { CommandMenuCTA } from "@/client/components/command-menu-cta";
 import { NewTabDiscoverHeroCards } from "@/client/components/discover-hero-card";
+import { InstrumentCard } from "@/client/components/instrument-card";
 import { InternalLink } from "@/client/components/internal-link";
 import { NewTabHelpMessage } from "@/client/components/new-tab-help-message";
 import { ModelPreview } from "@/client/components/projects-data-table/model-preview";
@@ -11,8 +12,9 @@ import { PromptInput } from "@/client/components/prompt-input";
 import { Card, CardContent } from "@/client/components/ui/card";
 import { useDefaultModelURI } from "@/client/hooks/use-default-model-uri";
 import { useTabActions } from "@/client/hooks/use-tab-actions";
+import { cn } from "@/client/lib/utils";
 import { rpcClient } from "@/client/rpc/client";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   createFileRoute,
   useNavigate,
@@ -42,6 +44,8 @@ export const Route = createFileRoute("/_app/new-tab")({
       rpcClient.auth.live.hasToken.experimental_liveKey(),
       hasToken,
     );
+    // Pre-loaded so the card is there, or not, from the first paint
+    await context.queryClient.fetchQuery(rpcClient.appState.get.queryOptions());
   },
 });
 
@@ -53,6 +57,17 @@ function RouteComponent() {
     ...rpcClient.auth.live.hasToken.experimental_liveOptions(),
     enabled: questsAccountsEnabled,
   });
+  const queryClient = useQueryClient();
+  const { data: appState } = useQuery(rpcClient.appState.get.queryOptions());
+  const dismissInstrumentCard = useMutation(
+    rpcClient.appState.dismissInstrumentCard.mutationOptions({
+      onSuccess: () =>
+        queryClient.invalidateQueries({
+          queryKey: rpcClient.appState.get.key(),
+        }),
+    }),
+  );
+  const showInstrumentCard = appState?.isInstrumentCardDismissed === false;
   const navigate = useNavigate({ from: "/new-tab" });
   const router = useRouter();
   const { addTab } = useTabActions();
@@ -82,7 +97,19 @@ function RouteComponent() {
   return (
     <div className="relative flex min-h-screen w-full flex-1 flex-col items-center">
       <div className="flex w-full items-center justify-center">
-        <div className="w-full max-w-2xl space-y-8 px-8 pt-36">
+        <div
+          className={cn(
+            "w-full max-w-2xl space-y-8 px-8",
+            showInstrumentCard ? "pt-14" : "pt-36",
+          )}
+        >
+          {showInstrumentCard && (
+            <InstrumentCard
+              onDismiss={() => {
+                dismissInstrumentCard.mutate({});
+              }}
+            />
+          )}
           {questsAccountsEnabled && hasToken === false && (
             <div className="mb-8 flex flex-col items-center gap-y-4">
               <button
