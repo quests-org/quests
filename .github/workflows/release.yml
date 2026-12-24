@@ -49,9 +49,11 @@ jobs:
             arch: x64
             runner: macos-15-intel
             skip_for_prerelease: true
+          # macOS 15: this electron-builder unlocks its signing keychain with the
+          # wrong password, which newer macOS refuses.
           - os: macos-latest
             arch: arm64
-            runner: macos-latest
+            runner: macos-15
 
     steps:
       - uses: actions/checkout@v4
