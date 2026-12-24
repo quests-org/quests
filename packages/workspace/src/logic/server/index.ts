@@ -77,7 +77,9 @@ export const workspaceServerLogic = fromCallback<
           apps_server_port: port,
         });
       }
-      server = serve({ fetch: app.fetch, port });
+      // Loopback only: it serves project files without a password, so it must
+      // not answer the rest of the network.
+      server = serve({ fetch: app.fetch, hostname: "127.0.0.1", port });
 
       setupWebSocketProxy(server, input.parentRef);
 
