@@ -18,12 +18,6 @@ export default [
   ]),
   ...baseConfig,
   {
-    files: [".github/ISSUE_TEMPLATE/**/*.yml"],
-    rules: {
-      "yml/sort-sequence-values": "off",
-    },
-  },
-  {
     files: ["scripts/**/*.ts"],
     rules: {
       "no-console": "off",
