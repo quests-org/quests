@@ -1,5 +1,5 @@
 > [!NOTE]
-> The Quests team now builds [Instrument](https://instrument.work), a separate app. Quests projects and features don't carry over to Instrument. Quests downloads, releases, and source remain available.
+> The Quests team now builds [Instrument](https://instrument.work/?utm_source=github-readme&utm_content=quests), a separate app. Quests projects and features don't carry over to Instrument. Quests downloads, releases, and source remain available.
 
 <h1 align="center">Quests</h1>
 
